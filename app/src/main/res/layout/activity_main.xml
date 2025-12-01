@@ -1,69 +1,219 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:background="#FAFAFA"
-    android:padding="16dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Escolha do App:"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="10dp"/>
-
-    <ImageView
-        android:id="@+id/imagePadrao"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:src="@drawable/pedra"
-        android:layout_marginBottom="30dp"/>
-
-    <TextView
-        android:id="@+id/textResultado"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Faça sua escolha!"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="#333333"
-        android:layout_marginBottom="40dp"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Sua jogada:"
-        android:layout_marginBottom="10dp"/>
+    android:background="#F0F4F8"
+    android:gravity="top"
+    tools:context=".MainActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:background="#3B82F6"
+        android:orientation="vertical"
+        android:padding="24dp"
         android:gravity="center">
 
-        <ImageView
-            android:layout_width="90dp"
-            android:layout_height="90dp"
-            android:src="@drawable/pedra"
-            android:onClick="selecionarPedra"
-            android:layout_margin="5dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Jokenpô Android"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-        <ImageView
-            android:layout_width="90dp"
-            android:layout_height="90dp"
-            android:src="@drawable/papel"
-            android:onClick="selecionarPapel"
-            android:layout_margin="5dp"/>
-
-        <ImageView
-            android:layout_width="90dp"
-            android:layout_height="90dp"
-            android:src="@drawable/tesoura"
-            android:onClick="selecionarTesoura"
-            android:layout_margin="5dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Miniprojeto Acadêmico"
+            android:textColor="#E0E7FF"
+            android:textSize="14sp" />
     </LinearLayout>
 
+    <!-- CONTEÚDO PRINCIPAL -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:gravity="center">
+
+            <!-- ÁREA DO PLACAR (CARTÃO BRANCO) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/fundo_redondo"
+                android:elevation="4dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="24dp">
+
+                <!-- Placar do Usuário -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <TextView
+                        android:text="VOCÊ"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="#6B7280"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                    <TextView
+                        android:id="@+id/textPlacarVoce"
+                        android:text="0"
+                        android:textSize="36sp"
+                        android:textStyle="bold"
+                        android:textColor="#3B82F6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <TextView
+                    android:text="VS"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#D1D5DB"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <!-- Placar do App -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <TextView
+                        android:text="APP"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="#6B7280"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                    <TextView
+                        android:id="@+id/textPlacarApp"
+                        android:text="0"
+                        android:textSize="36sp"
+                        android:textStyle="bold"
+                        android:textColor="#EF4444"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- RESULTADO -->
+            <TextView
+                android:id="@+id/textResultado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Faça sua escolha!"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#374151"
+                android:layout_marginBottom="24dp"/>
+
+            <!-- ÁREA DE BATALHA (MOSTRA O QUE CADA UM JOGOU) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="32dp">
+
+                <!-- Imagem Jogada do Usuario -->
+                <ImageView
+                    android:id="@+id/imageJogadaPlayer"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/ic_launcher_background"
+                    android:alpha="0.3"
+                    tools:src="@drawable/pedra"/>
+
+                <TextView
+                    android:text="X"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:layout_marginHorizontal="20dp"
+                    android:textColor="#9CA3AF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <!-- Imagem Jogada do App -->
+                <ImageView
+                    android:id="@+id/imageJogadaApp"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/ic_launcher_background"
+                    android:alpha="0.3"
+                    tools:src="@drawable/tesoura"/>
+            </LinearLayout>
+
+            <!-- BOTÕES DE AÇÃO -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Escolha sua jogada:"
+                android:layout_marginBottom="16dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <ImageButton
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/pedra"
+                    android:background="@drawable/fundo_redondo"
+                    android:scaleType="fitCenter"
+                    android:padding="12dp"
+                    android:onClick="selecionarPedra"
+                    android:elevation="4dp"
+                    android:layout_margin="8dp"/>
+
+                <ImageButton
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/papel"
+                    android:background="@drawable/fundo_redondo"
+                    android:scaleType="fitCenter"
+                    android:padding="12dp"
+                    android:onClick="selecionarPapel"
+                    android:elevation="4dp"
+                    android:layout_margin="8dp"/>
+
+                <ImageButton
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/tesoura"
+                    android:background="@drawable/fundo_redondo"
+                    android:scaleType="fitCenter"
+                    android:padding="12dp"
+                    android:onClick="selecionarTesoura"
+                    android:elevation="4dp"
+                    android:layout_margin="8dp"/>
+            </LinearLayout>
+
+            <!-- BOTÃO DE REINICIAR -->
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Reiniciar Placar"
+                android:layout_marginTop="32dp"
+                android:backgroundTint="#EF4444"
+                android:onClick="reiniciarJogo"/>
+
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

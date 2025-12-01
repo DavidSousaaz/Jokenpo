@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">Jokenpo</string>
+    <string name="you_lost">Você perdeu! :(</string>
+    <string name="you_won">Você ganhou! :)</string>
+    <string name="tie">Empate!</string>
 </resources>
